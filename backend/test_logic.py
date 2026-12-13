@@ -4,6 +4,7 @@ import pytest
 
 from backend.logic import (
     apply_payment_to_loan,
+    calculate_day_quality,
     calculate_fee,
     calculate_limit,
     create_loan,
@@ -82,3 +83,23 @@ def test_simulated_rain_day_has_fewer_and_smaller_payments():
     rain = generate_simulated_payments(4500, "rain", seed=17)
     assert len(rain) < len(sunny)
     assert sum(rain) < sum(sunny)
+
+
+def test_day_quality_at_threshold_is_good():
+    result = calculate_day_quality(850, 1000)
+    assert result == {"sales_ratio": 0.85, "day_quality": "good"}
+
+
+def test_day_quality_just_below_threshold_is_slow():
+    result = calculate_day_quality(849, 1000)
+    assert result == {"sales_ratio": 0.85, "day_quality": "slow"}
+
+
+def test_day_quality_just_above_threshold_is_good():
+    result = calculate_day_quality(851, 1000)
+    assert result == {"sales_ratio": 0.85, "day_quality": "good"}
+
+
+def test_day_quality_with_zero_average_is_slow_without_crashing():
+    result = calculate_day_quality(100, 0)
+    assert result == {"sales_ratio": 0.0, "day_quality": "slow"}

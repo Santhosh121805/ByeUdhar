@@ -56,7 +56,7 @@
       voiceChecking: "Checking installed voices…",
       paymentFeed: "QR payment feed",
       feedEmpty: "Payments appear here during the day.",
-      weatherLabel: "Weather",
+      weatherLabel: "Demo: simulate a sunny or rainy day",
       sunny: "Sunny",
       rain: "Rain",
       languageLabel: "Language",
@@ -71,7 +71,6 @@
       trust2Text: "Only 40% of each QR payment goes toward the loan.",
       trust3Title: "A 7-day outer limit",
       trust3Text: "No new loan until the carried-over balance is cleared.",
-      footerText: "All data is simulated for a hackathon demo.",
       ready: "Ready",
       borrowing: "Sending to wholesaler…",
       simulating: "Playing the day…",
@@ -95,7 +94,10 @@
       toLoan: "to loan",
       morningTime: "Morning",
       middayTime: "Midday",
-      eveningTime: "Evening"
+      eveningTime: "Evening",
+      goodDay: "Good day",
+      slowDay: "Slow day",
+      salesPercent: "Sales were {percent}% of a normal day."
     },
     hi: {
       mute: "म्यूट",
@@ -147,7 +149,7 @@
       voiceChecking: "उपलब्ध आवाज़ जाँची जा रही है…",
       paymentFeed: "QR भुगतान फ़ीड",
       feedEmpty: "दिन के दौरान भुगतान यहाँ दिखेंगे.",
-      weatherLabel: "मौसम",
+      weatherLabel: "डेमो: धूप या बारिश वाला दिन चलाएँ",
       sunny: "धूप",
       rain: "बारिश",
       languageLabel: "भाषा",
@@ -162,7 +164,6 @@
       trust2Text: "हर QR भुगतान का सिर्फ 40% ऋण में जाता है.",
       trust3Title: "अधिकतम 7 दिन",
       trust3Text: "बकाया साफ हुए बिना नया ऋण नहीं.",
-      footerText: "सभी डेटा हैकाथॉन डेमो के लिए सिमुलेटेड है.",
       ready: "तैयार",
       borrowing: "थोक विक्रेता को भेज रहे हैं…",
       simulating: "दिन चल रहा है…",
@@ -186,7 +187,10 @@
       toLoan: "ऋण में",
       morningTime: "सुबह",
       middayTime: "दोपहर",
-      eveningTime: "शाम"
+      eveningTime: "शाम",
+      goodDay: "अच्छा दिन",
+      slowDay: "धीमा दिन",
+      salesPercent: "बिक्री सामान्य दिन का {percent}% रही।"
     }
   };
 
@@ -200,6 +204,7 @@
     offer: null,
     loan: null,
     repaymentShare: 0.4,
+    dayQuality: null,
     timeline: [],
     timelineIndex: -1,
     playStartLoan: null,
@@ -238,6 +243,10 @@
     daySkyBottom: document.getElementById("day-sky-bottom"),
     dayTime: document.getElementById("day-time"),
     dayWeather: document.getElementById("day-weather"),
+    dayQualityBadge: document.getElementById("day-quality-badge"),
+    qualityIcon: document.getElementById("quality-icon"),
+    qualityTitle: document.getElementById("quality-title"),
+    qualityDetail: document.getElementById("quality-detail"),
     voiceCaption: document.getElementById("voice-caption"),
     waveBars: document.getElementById("wave-bars"),
     voiceNote: document.getElementById("voice-note"),
@@ -542,11 +551,24 @@
     elements.dayTime.textContent = t(timeKey);
   }
 
+  function setBaseSky() {
+    elements.daySkyTop.setAttribute("stop-color", "#DFF7FF");
+    elements.daySkyBottom.setAttribute("stop-color", "#FFF8DE");
+  }
+
+  function setQualitySky(quality) {
+    if (quality === "good") {
+      elements.daySkyTop.setAttribute("stop-color", "#DFF7FF");
+      elements.daySkyBottom.setAttribute("stop-color", "#FFF8DE");
+      return;
+    }
+    elements.daySkyTop.setAttribute("stop-color", "#8AA6BD");
+    elements.daySkyBottom.setAttribute("stop-color", "#D9E4EC");
+  }
+
   function setWeather(weather) {
     state.weather = weather;
     var isRain = weather === "rain";
-    elements.daySkyTop.setAttribute("stop-color", isRain ? "#8AA6BD" : "#DFF7FF");
-    elements.daySkyBottom.setAttribute("stop-color", isRain ? "#D9E4EC" : "#FFF8DE");
     elements.dayWeather.innerHTML =
       '<span aria-hidden="true">' + (isRain ? "☂" : "☀") + '</span> <span>' +
       (isRain ? t("rain") : t("sunny")) + "</span>";
@@ -554,6 +576,28 @@
     document.querySelectorAll("[data-weather]").forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.weather === weather));
     });
+  }
+
+  function renderDayQuality() {
+    var quality = state.dayQuality;
+    if (!quality || state.timelineIndex !== state.timeline.length - 1) {
+      elements.dayQualityBadge.hidden = true;
+      elements.dayQualityBadge.removeAttribute("aria-label");
+      setBaseSky();
+      return;
+    }
+    var isGood = quality.day_quality === "good";
+    var percent = Math.round(quality.sales_ratio * 100);
+    var title = isGood ? t("goodDay") : t("slowDay");
+    var detail = t("salesPercent").replace("{percent}", String(percent));
+    elements.dayQualityBadge.hidden = false;
+    elements.dayQualityBadge.classList.toggle("is-good", isGood);
+    elements.dayQualityBadge.classList.toggle("is-slow", !isGood);
+    elements.qualityIcon.textContent = isGood ? "☀" : "☁";
+    elements.qualityTitle.textContent = title;
+    elements.qualityDetail.textContent = detail;
+    elements.dayQualityBadge.setAttribute("aria-label", title + ". " + detail);
+    setQualitySky(quality.day_quality);
   }
 
   function renderFeed(throughIndex) {
@@ -633,6 +677,7 @@
     renderLoanState(loan);
     setSunPosition((clamped + 1) / state.timeline.length);
     renderFeed(clamped);
+    renderDayQuality();
 
     if (clamped >= 0) {
       var step = state.timeline[clamped];
@@ -734,6 +779,10 @@
         { weather: state.weather }
       );
       state.timeline = buildTimeline(response, state.playStartLoan);
+      state.dayQuality = {
+        day_quality: response.day_quality,
+        sales_ratio: response.sales_ratio
+      };
       state.loan = response.loan;
       elements.timelineSlider.max = String(state.timeline.length);
       elements.timelineSlider.value = "0";
@@ -763,6 +812,7 @@
       state.loan = null;
       state.timeline = [];
       state.timelineIndex = -1;
+      state.dayQuality = null;
       state.playStartLoan = null;
       state.amount = 2000;
       elements.timelineSlider.max = "0";
@@ -776,6 +826,7 @@
       renderResult(null);
       renderLoanState(null);
       setSunPosition(0);
+      renderDayQuality();
       await refreshVendors();
       renderVendorSummary();
       await loadOffer();
@@ -801,6 +852,7 @@
     }
     state.timeline = [];
     state.timelineIndex = -1;
+    state.dayQuality = null;
     elements.timelineSlider.max = "0";
     elements.timelineSlider.value = "0";
     elements.feedList.innerHTML =
@@ -808,6 +860,7 @@
     elements.feedCount.textContent = "0";
     renderResult(null);
     setSunPosition(0);
+    renderDayQuality();
     updateActionAvailability();
   }
 
@@ -816,6 +869,7 @@
       return;
     }
     state.language = language;
+    cancelQueuedVoice();
     document.documentElement.lang = language;
     document.body.dataset.lang = language;
     SoundboxVoice.setLanguage(language);
@@ -832,6 +886,7 @@
     renderVendorSummary();
     renderAmountChips();
     setWeather(state.weather);
+    renderDayQuality();
     updateVoiceAvailability();
     elements.loanStatus.textContent = activeLoan() ? t("activeLoan") : t("noLoan");
     renderFeed(state.timelineIndex);
@@ -903,6 +958,13 @@
     }
     state.unlocked = true;
     SoundboxVoice.unlock();
+  }
+
+  function cancelQueuedVoice() {
+    SoundboxVoice.mute();
+    if (!state.muted) {
+      SoundboxVoice.unmute();
+    }
   }
 
   function updateVoiceAvailability() {
@@ -1026,6 +1088,7 @@
       state.amount = Math.min(1000, selectedVendor().limit);
       state.loan = null;
       state.timeline = [];
+      state.dayQuality = null;
       renderVendorSummary();
       renderLoanState(null);
       elements.timelineSlider.max = "0";
@@ -1062,6 +1125,7 @@
 
     elements.timelineSlider.addEventListener("input", function () {
       stopReplay();
+      cancelQueuedVoice();
       applyTimelineIndex(Number(elements.timelineSlider.value) - 1);
     });
 
@@ -1090,6 +1154,7 @@
     initializeStoryScroll();
     bindEvents();
     setWeather("sunny");
+    setBaseSky();
     setSunPosition(0);
     renderLoanState(null);
     setLanguage("en");

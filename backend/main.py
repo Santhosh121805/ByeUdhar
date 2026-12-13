@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field
 from .data import create_demo_state
 from .logic import (
     apply_payment_to_loan,
+    calculate_day_quality,
+    calculate_average_daily_sales,
     calculate_fee,
     calculate_limit,
     create_loan,
@@ -290,6 +292,10 @@ def simulate_day(vendor_id: str, request: SimulateDayRequest):
             }
         )
 
+    day_sales_total = sum(payments)
+    avg_daily_sales = calculate_average_daily_sales(vendor["sales_history"])
+    quality = calculate_day_quality(day_sales_total, avg_daily_sales)
+
     end_event = end_day(vendor)
     if end_event is not None:
         timeline.append(
@@ -315,11 +321,36 @@ def simulate_day(vendor_id: str, request: SimulateDayRequest):
         total=final_loan["total"],
         day_number=final_loan["day_number"],
     )
+    quality_messages = {
+        "message_en": (
+            "Aaj achha din raha."
+            if quality["day_quality"] == "good"
+            else "Aaj thoda dheema raha. Chinta mat kijiye."
+        ),
+        "message_hi": (
+            "आज अच्छा दिन रहा।"
+            if quality["day_quality"] == "good"
+            else "आज थोड़ा धीमा रहा। चिंता मत कीजिए।"
+        ),
+    }
+    timeline.append(
+        {
+            "event": "day_quality",
+            "day_quality": quality["day_quality"],
+            "sales_ratio": quality["sales_ratio"],
+            "day_sales_total": day_sales_total,
+            "avg_daily_sales": float(avg_daily_sales),
+            **quality_messages,
+        }
+    )
     return {
         "weather": request.weather,
         "payments": payments,
         "timeline": timeline,
         "loan": public_loan(final_loan),
+        "day_sales_total": day_sales_total,
+        "avg_daily_sales": float(avg_daily_sales),
+        **quality,
         "event": end_event,
         **final_messages,
     }

@@ -5,6 +5,7 @@ from decimal import Decimal, ROUND_FLOOR, ROUND_HALF_UP
 
 
 HISTORY_WINDOW_DAYS = 60
+GOOD_DAY_THRESHOLD = Decimal("0.85")
 BASE_LIMIT_SHARE = Decimal("0.30")
 MIN_LOAN_LIMIT = 500
 MAX_LOAN_LIMIT = 5000
@@ -29,12 +30,35 @@ def money(value):
     return Decimal(str(value)).quantize(MONEY_QUANTUM, rounding=ROUND_HALF_UP)
 
 
+def calculate_average_daily_sales(sales_history):
+    if not sales_history:
+        return Decimal("0")
+    recent_sales = sales_history[-HISTORY_WINDOW_DAYS:]
+    return Decimal(str(sum(recent_sales))) / len(recent_sales)
+
+
+def calculate_day_quality(day_sales_total, avg_daily_sales):
+    day_sales_total = Decimal(str(day_sales_total))
+    avg_daily_sales = Decimal(str(avg_daily_sales))
+    if avg_daily_sales <= 0:
+        sales_ratio = Decimal("0")
+        raw_ratio = Decimal("0")
+    else:
+        raw_ratio = day_sales_total / avg_daily_sales
+        sales_ratio = raw_ratio.quantize(
+            Decimal("0.01"), rounding=ROUND_HALF_UP
+        )
+    return {
+        "sales_ratio": float(sales_ratio),
+        "day_quality": "good" if raw_ratio >= GOOD_DAY_THRESHOLD else "slow",
+    }
+
+
 def calculate_limit(sales_history, streak_days=0):
     if not sales_history:
         raise ValueError("Sales history is required to calculate a loan limit.")
 
-    recent_sales = sales_history[-HISTORY_WINDOW_DAYS:]
-    average_sales = Decimal(str(sum(recent_sales))) / len(recent_sales)
+    average_sales = calculate_average_daily_sales(sales_history)
     raw_base_limit = average_sales * BASE_LIMIT_SHARE
     rounded_base_limit = (
         int(raw_base_limit // LIMIT_ROUNDING_UNIT) * LIMIT_ROUNDING_UNIT

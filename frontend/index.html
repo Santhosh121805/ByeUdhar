@@ -288,6 +288,13 @@
             </svg>
             <span class="day-time" id="day-time">Morning</span>
             <span class="weather-chip" id="day-weather"><span aria-hidden="true">☀</span> <span data-i18n="sunny">Sunny</span></span>
+            <div class="day-quality-badge" id="day-quality-badge" role="status" aria-live="polite" hidden>
+              <span class="quality-icon" id="quality-icon" aria-hidden="true">☀</span>
+              <span>
+                <strong id="quality-title">Good day</strong>
+                <small id="quality-detail">Sales were 100% of a normal day.</small>
+              </span>
+            </div>
           </div>
 
           <div class="remaining-block">
@@ -356,7 +363,7 @@
 
       <div class="demo-controls reveal" aria-label="Demo controls">
         <div class="control-group">
-          <span class="control-label" data-i18n="weatherLabel">Weather</span>
+          <span class="control-label" data-i18n="weatherLabel">Demo: simulate a sunny or rainy day</span>
           <div class="segmented" id="weather-toggle">
             <button type="button" data-weather="sunny" aria-pressed="true"><span aria-hidden="true">☀</span> <span data-i18n="sunny">Sunny</span></button>
             <button type="button" data-weather="rain" aria-pressed="false"><span aria-hidden="true">☂</span> <span data-i18n="rain">Rain</span></button>
@@ -430,10 +437,9 @@
 
   <footer>
     <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">B</span><span>ByeUdhaar</span></a>
-    <p data-i18n="footerText">All data is simulated for a hackathon demo.</p>
   </footer>
 
-  <script src="voice.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="voice.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

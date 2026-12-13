@@ -826,6 +826,59 @@ input[type="range"] {
   backdrop-filter: blur(8px);
 }
 
+.day-quality-badge {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 32px);
+  padding: 10px 14px;
+  border: 1px solid rgba(31, 169, 113, .28);
+  border-radius: 14px;
+  background: rgba(242, 251, 246, .94);
+  color: #147a50;
+  box-shadow: 0 10px 24px rgba(0, 46, 110, .12);
+  backdrop-filter: blur(10px);
+}
+
+.day-quality-badge[hidden] {
+  display: none;
+}
+
+.day-quality-badge.is-slow {
+  border-color: rgba(245, 166, 35, .36);
+  background: rgba(255, 248, 232, .95);
+  color: #76531a;
+}
+
+.quality-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 17px;
+}
+
+.day-quality-badge strong,
+.day-quality-badge small {
+  display: block;
+}
+
+.day-quality-badge strong {
+  font-size: 13px;
+}
+
+.day-quality-badge small {
+  margin-top: 1px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
 .remaining-block {
   margin: 20px 0 16px;
   text-align: center;
