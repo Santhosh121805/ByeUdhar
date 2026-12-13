@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ByeUdhaar soundbox voice test</title>
+</head>
+<body>
+  <h1>ByeUdhaar soundbox voice test</h1>
+
+  <section>
+    <h2>Language and audio</h2>
+    <button id="english" type="button">English</button>
+    <button id="hindi" type="button">Hindi</button>
+    <button id="mute" type="button">Mute</button>
+    <p id="voice-status" aria-live="polite">Checking installed voices…</p>
+  </section>
+
+  <section>
+    <h2>Caption</h2>
+    <p id="caption" aria-live="polite">Captions will appear here.</p>
+  </section>
+
+  <section>
+    <h2>Try an event</h2>
+    <button type="button" data-event="payment_received">Payment received</button>
+    <button type="button" data-event="loan_started">Loan started</button>
+    <button type="button" data-event="loan_cleared">Loan cleared</button>
+    <button type="button" data-event="carried_over">Carried over</button>
+    <button type="button" data-event="overdue">Overdue</button>
+  </section>
+
+  <section>
+    <h2>Live backend demo</h2>
+    <button id="live-demo" type="button">Run live demo</button>
+    <p id="demo-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <script src="voice.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var eventResponses = {
+        payment_received: {
+          message_en: "Rs 40 received, Rs 900 left.",
+          message_hi: "40 रुपये मिले, 900 रुपये बाकी।"
+        },
+        loan_started: {
+          message_en: "Your loan of Rs 500 is ready.",
+          message_hi: "आपका 500 रुपये का ऋण तैयार है।"
+        },
+        loan_cleared: {
+          message_en: "Your loan is fully repaid. Thank you!",
+          message_hi: "आपका ऋण पूरा चुका दिया गया है। धन्यवाद!"
+        },
+        carried_over: {
+          message_en: "Rs 900 remain. Your loan carries over to tomorrow.",
+          message_hi: "900 रुपये बाकी हैं। आपका ऋण कल तक जारी रहेगा।"
+        },
+        overdue: {
+          message_en: "Your loan is overdue. Rs 900 remain.",
+          message_hi: "आपका ऋण बकाया है। 900 रुपये बाकी हैं।"
+        }
+      };
+
+      var captionBox = document.getElementById("caption");
+      var voiceStatus = document.getElementById("voice-status");
+      var demoStatus = document.getElementById("demo-status");
+      var muteButton = document.getElementById("mute");
+      var demoButton = document.getElementById("live-demo");
+
+      function unlockAudio() {
+        SoundboxVoice.unlock();
+      }
+
+      function updateVoiceStatus() {
+        voiceStatus.textContent =
+          "English voice: " +
+          (SoundboxVoice.hasVoiceFor("en") ? "found" : "not found") +
+          " · Hindi voice: " +
+          (SoundboxVoice.hasVoiceFor("hi") ? "found" : "not found");
+      }
+
+      function wait(milliseconds) {
+        return new Promise(function (resolve) {
+          window.setTimeout(resolve, milliseconds);
+        });
+      }
+
+      function showApiError(error) {
+        demoStatus.textContent =
+          "Could not reach the backend. Start it at http://127.0.0.1:8000 " +
+          "and try again. Details: " + error.message;
+      }
+
+      async function postJson(path, body) {
+        var options = { method: "POST" };
+        if (body) {
+          options.headers = { "Content-Type": "application/json" };
+          options.body = JSON.stringify(body);
+        }
+
+        var response = await fetch("http://127.0.0.1:8000" + path, options);
+        var result;
+        try {
+          result = await response.json();
+        } catch (error) {
+          throw new Error("Backend returned an unreadable response.");
+        }
+        if (!response.ok) {
+          var detail = result.detail || response.statusText;
+          throw new Error(typeof detail === "string" ? detail : JSON.stringify(detail));
+        }
+        return result;
+      }
+
+      document.getElementById("english").addEventListener("click", function () {
+        unlockAudio();
+        SoundboxVoice.setLanguage("en");
+        updateVoiceStatus();
+      });
+
+      document.getElementById("hindi").addEventListener("click", function () {
+        unlockAudio();
+        SoundboxVoice.setLanguage("hi");
+        updateVoiceStatus();
+      });
+
+      muteButton.addEventListener("click", function () {
+        unlockAudio();
+        if (SoundboxVoice.isMuted()) {
+          SoundboxVoice.unmute();
+          muteButton.textContent = "Mute";
+        } else {
+          SoundboxVoice.mute();
+          muteButton.textContent = "Unmute";
+        }
+      });
+
+      document.querySelectorAll("[data-event]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          unlockAudio();
+          var eventName = button.getAttribute("data-event");
+          SoundboxVoice.speakEvent({
+            event: eventName,
+            message_en: eventResponses[eventName].message_en,
+            message_hi: eventResponses[eventName].message_hi
+          });
+        });
+      });
+
+      demoButton.addEventListener("click", async function () {
+        unlockAudio();
+        demoButton.disabled = true;
+        demoStatus.textContent = "Running live backend demo…";
+        try {
+          var resetResponse = await postJson("/reset");
+          SoundboxVoice.speakEvent(resetResponse);
+
+          var borrowResponse = await postJson(
+            "/vendors/vendor-veg/borrow",
+            { amount: 500 }
+          );
+          SoundboxVoice.speakEvent(borrowResponse);
+
+          for (var index = 0; index < 5; index += 1) {
+            if (index > 0) {
+              await wait(1500);
+            }
+            var paymentResponse = await postJson(
+              "/vendors/vendor-veg/payment",
+              { amount: 400 }
+            );
+            SoundboxVoice.speakEvent(paymentResponse);
+          }
+
+          demoStatus.textContent = "Live demo complete.";
+        } catch (error) {
+          showApiError(error);
+        } finally {
+          demoButton.disabled = false;
+        }
+      });
+
+      SoundboxVoice.onCaption(function (text) {
+        captionBox.textContent = text;
+      });
+      SoundboxVoice.init().then(updateVoiceStatus);
+      if (window.speechSynthesis) {
+        window.speechSynthesis.addEventListener("voiceschanged", updateVoiceStatus);
+      }
+    })();
+  </script>
+</body>
+</html>

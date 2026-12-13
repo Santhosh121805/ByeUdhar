@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F8FC">
+  <title>ByeUdhaar — A same-day loan for street vendors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="ByeUdhaar home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>ByeUdhaar</span>
+    </a>
+    <div class="header-actions">
+      <span class="demo-badge"><span aria-hidden="true"></span> Simulated demo data</span>
+      <div class="language-pill" aria-label="Language">
+        <button type="button" data-language="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" data-language="hi" aria-pressed="false">हिन्दी</button>
+      </div>
+      <button class="icon-button" id="header-mute" type="button" aria-label="Mute sound">
+        <svg class="mute-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+          <path class="sound-wave" d="M16 8.5c1.6 1.8 1.6 5.2 0 7"></path>
+          <path class="mute-slash" d="M4 4l16 16"></path>
+        </svg>
+        <span class="sr-only" data-i18n="mute">Mute</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy reveal">
+        <p class="eyebrow" data-i18n="heroEyebrow">A loan that moves with your day</p>
+        <h1 data-i18n="heroTitle">Borrow in the morning,<br><span>repay by evening.</span></h1>
+        <p class="hero-lede" data-i18n="heroLede">A same-day loan for street vendors that repays itself from QR sales.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#demo" data-i18n="tryDemo">Try the live demo</a>
+          <span class="hero-note">
+            <span class="hero-note-icon" data-share aria-hidden="true">40%</span>
+            <span data-i18n="heroNote">of each QR payment goes to repayment</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" aria-label="A street vendor using a Soundbox">
+        <svg viewBox="0 0 720 610" role="img" aria-labelledby="hero-art-title hero-art-desc">
+          <title id="hero-art-title">Vendor with a Paytm Soundbox</title>
+          <desc id="hero-art-desc">A cheerful vegetable seller stands beside her cart with a Soundbox.</desc>
+          <defs>
+            <linearGradient id="hero-sky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#DFF7FF"/>
+              <stop offset="1" stop-color="#F4F8FC"/>
+            </linearGradient>
+            <filter id="hero-shadow" x="-20%" y="-20%" width="140%" height="150%">
+              <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#002E6E" flood-opacity=".11"/>
+            </filter>
+          </defs>
+          <path d="M72 510C166 452 268 470 340 500c103 43 202 20 306-56v134H72Z" fill="#E5F8FD"/>
+          <circle cx="540" cy="128" r="78" fill="#FFC93C" opacity=".92"/>
+          <g fill="#fff" opacity=".9">
+            <ellipse cx="125" cy="150" rx="70" ry="29"/>
+            <ellipse cx="171" cy="143" rx="46" ry="36"/>
+            <ellipse cx="210" cy="159" rx="68" ry="25"/>
+          </g>
+          <g filter="url(#hero-shadow)">
+            <path d="M164 216h391l-51 194H213Z" fill="#FFFFFF"/>
+            <path d="M168 216h387l-27 72H195Z" fill="#00B9F1"/>
+            <path d="M178 288h341l-25 122H207Z" fill="#FFF7D9"/>
+            <path d="M234 173h251l42 43H192Z" fill="#002E6E"/>
+            <path d="M230 173h259l-8 22H221Z" fill="#FFC93C"/>
+            <g>
+              <circle cx="255" cy="315" r="31" fill="#F5A623"/>
+              <circle cx="313" cy="310" r="27" fill="#1FA971"/>
+              <circle cx="367" cy="318" r="34" fill="#FFC93C"/>
+              <circle cx="426" cy="310" r="30" fill="#00B9F1"/>
+              <circle cx="476" cy="318" r="27" fill="#F5A623"/>
+              <path d="M236 342h259" stroke="#002E6E" stroke-width="9" stroke-linecap="round"/>
+            </g>
+            <circle cx="228" cy="418" r="24" fill="#002E6E"/>
+            <circle cx="475" cy="418" r="24" fill="#002E6E"/>
+            <circle cx="228" cy="418" r="10" fill="#DFF7FF"/>
+            <circle cx="475" cy="418" r="10" fill="#DFF7FF"/>
+          </g>
+          <g filter="url(#hero-shadow)">
+            <ellipse cx="606" cy="315" rx="35" ry="43" fill="#F2B08A"/>
+            <path d="M568 287c10-51 83-48 84 7-22-17-47-23-84-7Z" fill="#002E6E"/>
+            <path d="M545 369c22-37 82-40 109 1l18 136H528Z" fill="#00B9F1"/>
+            <path d="M549 365c-19 39-46 79-71 105" fill="none" stroke="#F2B08A" stroke-width="25" stroke-linecap="round"/>
+            <path d="M653 372c24 39 41 77 54 102" fill="none" stroke="#F2B08A" stroke-width="25" stroke-linecap="round"/>
+            <path d="M557 505h44l-8 78h-49Z" fill="#002E6E"/>
+            <path d="M626 505h44l15 78h-49Z" fill="#002E6E"/>
+            <path d="M540 581h57" stroke="#002E6E" stroke-width="18" stroke-linecap="round"/>
+            <path d="M635 581h55" stroke="#002E6E" stroke-width="18" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(428 363)" filter="url(#hero-shadow)">
+            <rect width="116" height="78" rx="18" fill="#002E6E"/>
+            <rect x="9" y="9" width="98" height="38" rx="10" fill="#FFFFFF"/>
+            <circle cx="58" cy="28" r="8" fill="#1FA971"/>
+            <path d="M16 61h84" stroke="#00B9F1" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="17" cy="68" r="5" fill="#FFC93C"/>
+            <circle cx="99" cy="68" r="5" fill="#FFC93C"/>
+          </g>
+        </svg>
+        <div class="art-caption">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span data-i18n="heroArtCaption">Every QR sale repays a little</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section" id="journey" aria-labelledby="journey-heading">
+      <div class="section-heading reveal">
+        <p class="eyebrow" data-i18n="journeyEyebrow">Din ka safar</p>
+        <h2 id="journey-heading" data-i18n="journeyTitle">One loan. One day. A fresh start.</h2>
+      </div>
+
+      <div class="story-layout">
+        <div class="story-visual" aria-hidden="true">
+          <div class="story-sky" id="story-sky">
+            <svg viewBox="0 0 760 420">
+              <defs>
+                <linearGradient id="story-sky-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop id="story-sky-top" offset="0" stop-color="#DFF7FF"/>
+                  <stop id="story-sky-bottom" offset="1" stop-color="#FFF8DE"/>
+                </linearGradient>
+              </defs>
+              <rect width="760" height="420" rx="34" fill="url(#story-sky-gradient)"/>
+              <path d="M85 326C173 285 244 304 321 337c96 41 205 15 354-61" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+              <g id="story-sun" transform="translate(85 326)">
+                <circle r="49" fill="#FFC93C"/>
+                <circle r="35" fill="#FFF1A8" opacity=".7"/>
+              </g>
+              <g fill="#FFFFFF" opacity=".78">
+                <ellipse cx="160" cy="108" rx="74" ry="25"/>
+                <ellipse cx="210" cy="96" rx="46" ry="35"/>
+                <ellipse cx="583" cy="145" rx="76" ry="25"/>
+                <ellipse cx="630" cy="133" rx="48" ry="33"/>
+              </g>
+              <path d="M0 358c165-59 284 15 400-17 119-33 207-80 360-34v113H0Z" fill="#D7F3E6"/>
+            </svg>
+            <span class="story-time" id="story-time">6:00 AM</span>
+          </div>
+          <p class="story-weather" id="story-weather"><span aria-hidden="true">☀</span> <span data-i18n="sunnyDay">Sunny day</span></p>
+        </div>
+
+        <div class="story-steps">
+          <article class="story-step reveal" data-story-step="0">
+            <span class="story-icon" aria-hidden="true">01</span>
+            <div>
+              <p class="story-number"><span data-count="2000">0</span></p>
+              <h3 data-i18n="story1Title">Tap in the morning</h3>
+              <p data-i18n="story1Text">Rs 2,000 for stock, with the fee shown before you tap.</p>
+            </div>
+          </article>
+          <article class="story-step reveal" data-story-step="1">
+            <span class="story-icon" aria-hidden="true">02</span>
+            <div>
+              <p class="story-number"><span data-count="40">0</span><small>%</small></p>
+              <h3 data-i18n="story2Title">Sell as usual</h3>
+              <p data-i18n="story2Text">40% of each QR payment repays it automatically.</p>
+            </div>
+          </article>
+          <article class="story-step reveal" data-story-step="2">
+            <span class="story-icon" aria-hidden="true">03</span>
+            <div>
+              <p class="story-number"><span data-count="900">0</span></p>
+              <h3 data-i18n="story3Title">Soundbox counts down</h3>
+              <p data-i18n="story3Text">Rs 900 left, so every sale feels clear and in control.</p>
+            </div>
+          </article>
+          <article class="story-step reveal" data-story-step="3">
+            <span class="story-icon" aria-hidden="true">04</span>
+            <div>
+              <p class="story-number"><span data-count="0">0</span></p>
+              <h3 data-i18n="story4Title">Done by evening</h3>
+              <p data-i18n="story4Text">Rs 0 remaining and a streak of +1.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="demo-heading">
+      <div class="demo-heading reveal">
+        <div>
+          <p class="eyebrow" data-i18n="demoEyebrow">Live demo</p>
+          <h2 id="demo-heading" data-i18n="demoTitle">Try a whole vendor day.</h2>
+        </div>
+        <p data-i18n="demoIntro">Choose a vendor, take a loan, and watch QR sales repay it in real time.</p>
+      </div>
+
+      <div id="backend-banner" class="backend-banner" role="alert" hidden>
+        <strong data-i18n="backendTitle">The demo backend is not connected.</strong>
+        <span data-i18n="backendText">Start the backend: py -3.11 -m uvicorn backend.main:app</span>
+      </div>
+
+      <div class="demo-grid">
+        <article class="demo-card loan-card reveal">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker" data-i18n="loanKicker">Morning</p>
+              <h3 data-i18n="loanTitle">Aaj ka paisa</h3>
+            </div>
+            <span class="step-chip">01</span>
+          </div>
+
+          <label class="field-label" for="vendor-select" data-i18n="vendorLabel">Choose vendor</label>
+          <select id="vendor-select" class="select-control" data-requires-backend aria-label="Choose vendor"></select>
+          <div class="vendor-summary" id="vendor-summary">
+            <span id="vendor-shop">Vegetable seller</span>
+            <span id="vendor-limit">Limit Rs 2,200</span>
+            <span id="vendor-streak">Streak 0</span>
+          </div>
+
+          <fieldset class="amount-fieldset">
+            <legend data-i18n="amountLabel">How much for stock?</legend>
+            <div class="amount-chips" id="amount-chips">
+              <button type="button" data-amount="500">Rs 500</button>
+              <button type="button" data-amount="1000">Rs 1,000</button>
+              <button type="button" data-amount="2000">Rs 2,000</button>
+              <button type="button" data-amount="3000">Rs 3,000</button>
+            </div>
+            <div class="range-row">
+              <input id="amount-slider" type="range" min="500" max="2200" step="100" value="2000" data-requires-backend aria-label="Loan amount">
+              <output id="amount-output" for="amount-slider">Rs 2,000</output>
+            </div>
+          </fieldset>
+
+          <div class="offer-preview" aria-live="polite">
+            <div>
+              <span data-i18n="loanAmount">Loan amount</span>
+              <strong id="offer-amount">Rs 2,000</strong>
+            </div>
+            <div>
+              <span data-i18n="flatFee">Flat fee</span>
+              <strong id="offer-fee">Rs 7</strong>
+            </div>
+            <div class="offer-total">
+              <span data-i18n="totalRepay">Total to repay</span>
+              <strong id="offer-total">Rs 2,007</strong>
+            </div>
+            <p><span class="mini-pay" data-share aria-hidden="true">40%</span> <span data-i18n="repaymentRule">of each QR payment repays this</span></p>
+          </div>
+
+          <button class="primary-button full-button" id="borrow-button" type="button" data-requires-backend>
+            <span data-i18n="borrowButton">Pay my wholesaler</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="card-status" id="loan-status" role="status" aria-live="polite"></p>
+        </article>
+
+        <article class="demo-card day-card reveal">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker" data-i18n="dayKicker">The day</p>
+              <h3 data-i18n="dayTitle">Sunrise to sunset</h3>
+            </div>
+            <span class="step-chip">02</span>
+          </div>
+
+          <div class="day-sky" id="day-sky">
+            <svg viewBox="0 0 760 330" role="img" aria-label="Sun path across the day">
+              <defs>
+                <linearGradient id="day-sky-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop id="day-sky-top" offset="0" stop-color="#DFF7FF"/>
+                  <stop id="day-sky-bottom" offset="1" stop-color="#FFF8DE"/>
+                </linearGradient>
+              </defs>
+              <rect width="760" height="330" rx="28" fill="url(#day-sky-gradient)"/>
+              <path d="M100 255C205 92 522 89 660 255" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-dasharray="9 16" opacity=".72"/>
+              <g id="day-sun" transform="translate(100 255)">
+                <circle r="42" fill="#FFC93C"/>
+                <circle r="29" fill="#FFF1A8" opacity=".72"/>
+              </g>
+              <g fill="#fff" opacity=".75">
+                <ellipse cx="160" cy="88" rx="62" ry="21"/>
+                <ellipse cx="202" cy="80" rx="38" ry="27"/>
+                <ellipse cx="574" cy="104" rx="64" ry="20"/>
+                <ellipse cx="615" cy="96" rx="40" ry="27"/>
+              </g>
+              <path d="M0 282c136-47 265 21 380-10 121-32 232-74 380-19v77H0Z" fill="#D7F3E6"/>
+            </svg>
+            <span class="day-time" id="day-time">Morning</span>
+            <span class="weather-chip" id="day-weather"><span aria-hidden="true">☀</span> <span data-i18n="sunny">Sunny</span></span>
+          </div>
+
+          <div class="remaining-block">
+            <span data-i18n="remainingLabel">Baaki</span>
+            <strong id="remaining-amount">Rs 0</strong>
+            <div class="progress-track" role="progressbar" aria-label="Loan repayment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="repayment-progress"></span>
+            </div>
+          </div>
+
+          <div class="day-metrics">
+            <div><span data-i18n="borrowed">Borrowed</span><strong id="borrowed-amount">Rs 0</strong></div>
+            <div><span data-i18n="repaid">Repaid</span><strong id="repaid-amount">Rs 0</strong></div>
+            <div><span data-i18n="remaining">Remaining</span><strong id="remaining-metric">Rs 0</strong></div>
+          </div>
+
+          <label class="field-label timeline-label" for="timeline-slider" data-i18n="timelineLabel">Sunrise to Sunset</label>
+          <input id="timeline-slider" type="range" min="0" max="0" step="1" value="0" data-requires-backend aria-label="Scrub through the simulated day">
+          <div class="timeline-scale"><span data-i18n="morning">Morning</span><span data-i18n="evening">Evening</span></div>
+          <button class="secondary-button full-button" id="play-day-button" type="button" data-requires-backend disabled>
+            <span class="play-icon" aria-hidden="true">▶</span>
+            <span data-i18n="playDay">Play day</span>
+          </button>
+        </article>
+
+        <article class="demo-card soundbox-card reveal">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker" data-i18n="soundboxKicker">Soundbox</p>
+              <h3 data-i18n="soundboxTitle">A voice for every sale</h3>
+            </div>
+            <span class="step-chip">03</span>
+          </div>
+
+          <div class="soundbox-device" id="soundbox-device">
+            <div class="soundbox-speaker" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="soundbox-screen">
+              <span>BYE UDHAAR</span>
+              <strong id="device-amount">Rs 0</strong>
+              <small id="device-status">Ready</small>
+            </div>
+            <div class="soundbox-controls" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="caption-box" aria-live="polite">
+            <div class="wave-bars" id="wave-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p id="voice-caption" data-i18n="captionPlaceholder">Tap to unlock the Soundbox voice.</p>
+          </div>
+          <p class="voice-note" id="voice-note" data-i18n="voiceChecking">Checking installed voices…</p>
+
+          <div class="payment-feed">
+            <div class="feed-heading">
+              <h4 data-i18n="paymentFeed">QR payment feed</h4>
+              <span id="feed-count">0</span>
+            </div>
+            <div id="payment-feed-list" class="feed-list">
+              <p class="feed-empty" data-i18n="feedEmpty">Payments appear here during the day.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="demo-controls reveal" aria-label="Demo controls">
+        <div class="control-group">
+          <span class="control-label" data-i18n="weatherLabel">Weather</span>
+          <div class="segmented" id="weather-toggle">
+            <button type="button" data-weather="sunny" aria-pressed="true"><span aria-hidden="true">☀</span> <span data-i18n="sunny">Sunny</span></button>
+            <button type="button" data-weather="rain" aria-pressed="false"><span aria-hidden="true">☂</span> <span data-i18n="rain">Rain</span></button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label" data-i18n="languageLabel">Language</span>
+          <div class="segmented" id="demo-language">
+            <button type="button" data-language="en" aria-pressed="true">EN</button>
+            <button type="button" data-language="hi" aria-pressed="false">हिन्दी</button>
+          </div>
+        </div>
+        <button class="control-button" id="demo-mute" type="button" aria-label="Mute sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"></path><path class="sound-wave" d="M16 8.5c1.6 1.8 1.6 5.2 0 7"></path><path class="mute-slash" d="M4 4l16 16"></path></svg>
+          <span data-i18n="mute">Mute</span>
+        </button>
+        <button class="control-button" id="reset-button" type="button" data-requires-backend>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 5v6h-6"></path></svg>
+          <span data-i18n="resetDemo">Reset demo</span>
+        </button>
+        <p class="voice-fallback" id="voice-fallback" data-i18n="captionsOnly">Captions only on this device</p>
+      </div>
+
+      <div class="result-strip" id="result-strip" aria-live="polite" hidden>
+        <div class="result-icon" id="result-icon" aria-hidden="true">✓</div>
+        <div class="result-copy">
+          <p class="card-kicker" id="result-kicker">Day complete</p>
+          <h3 id="result-title">Aaj ka udhaar khatam!</h3>
+          <p id="result-text">Your loan is cleared and your streak is growing.</p>
+        </div>
+        <div class="result-stat">
+          <span id="result-stat-label">Tomorrow's limit</span>
+          <strong id="result-stat-value">Rs 2,300</strong>
+        </div>
+        <div class="result-actions">
+          <button class="primary-button" id="next-day-button" type="button" data-requires-backend>
+            <span data-i18n="startNextDay">Start next day</span>
+          </button>
+          <button class="text-button" id="result-reset-button" type="button" data-requires-backend data-i18n="resetDemo">Reset demo</button>
+        </div>
+        <div class="confetti" id="confetti" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section" aria-labelledby="trust-heading">
+      <div class="trust-heading reveal">
+        <p class="eyebrow" data-i18n="trustEyebrow">Clear from day one</p>
+        <h2 id="trust-heading" data-i18n="trustTitle">No surprises in the small print.</h2>
+      </div>
+      <div class="trust-grid">
+        <article class="trust-card reveal">
+          <span class="trust-icon" aria-hidden="true">₹</span>
+          <h3 data-i18n="trust1Title">Flat fee, shown upfront</h3>
+          <p data-i18n="trust1Text">Know the exact repayment total before you borrow.</p>
+        </article>
+        <article class="trust-card reveal">
+          <span class="trust-icon" data-share aria-hidden="true">40%</span>
+          <h3 data-i18n="trust2Title">A capped repayment share</h3>
+          <p data-i18n="trust2Text">Only 40% of each QR payment goes toward the loan.</p>
+        </article>
+        <article class="trust-card reveal">
+          <span class="trust-icon" aria-hidden="true">7</span>
+          <h3 data-i18n="trust3Title">A 7-day outer limit</h3>
+          <p data-i18n="trust3Text">No new loan until the carried-over balance is cleared.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">B</span><span>ByeUdhaar</span></a>
+    <p data-i18n="footerText">All data is simulated for a hackathon demo.</p>
+  </footer>
+
+  <script src="voice.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
