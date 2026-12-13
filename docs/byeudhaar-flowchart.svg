@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="360" viewBox="0 0 1320 360" role="img" aria-labelledby="title description">
+  <title id="title">ByeUdhaar demo flow</title>
+  <desc id="description">A vendor borrows, buys stock, receives QR payments, repays 40 percent, and either clears the loan or carries it forward.</desc>
+  <defs>
+    <style>
+      .box { fill: #ffffff; stroke: #dce8f2; stroke-width: 2; }
+      .primary { fill: #002e6e; }
+      .cyan { fill: #00b9f1; }
+      .green { fill: #1fa971; }
+      .amber { fill: #f5a623; }
+      .label { fill: #092449; font: 700 18px Arial, sans-serif; }
+      .white { fill: #ffffff; font: 700 18px Arial, sans-serif; }
+      .small { fill: #5d708a; font: 400 14px Arial, sans-serif; }
+      .arrow { fill: none; stroke: #00b9f1; stroke-width: 3; stroke-linecap: round; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0 0L10 4L0 8Z" fill="#00b9f1"/>
+    </marker>
+  </defs>
+
+  <rect width="1320" height="360" rx="24" fill="#f4f8fc"/>
+
+  <rect class="box" x="30" y="130" width="176" height="96" rx="18"/>
+  <circle class="primary" cx="72" cy="165" r="22"/>
+  <text class="white" x="72" y="172" text-anchor="middle">1</text>
+  <text class="label" x="104" y="162">Borrow</text>
+  <text class="small" x="104" y="184">in the morning</text>
+
+  <path class="arrow" d="M206 178H250" marker-end="url(#arrowhead)"/>
+
+  <rect class="box" x="250" y="130" width="176" height="96" rx="18"/>
+  <circle class="cyan" cx="292" cy="165" r="22"/>
+  <text class="white" x="292" y="172" text-anchor="middle">2</text>
+  <text class="label" x="324" y="162">Buy stock</text>
+  <text class="small" x="324" y="184">for the day's sales</text>
+
+  <path class="arrow" d="M426 178H470" marker-end="url(#arrowhead)"/>
+
+  <rect class="box" x="470" y="130" width="176" height="96" rx="18"/>
+  <circle class="primary" cx="512" cy="165" r="22"/>
+  <text class="white" x="512" y="172" text-anchor="middle">3</text>
+  <text class="label" x="544" y="162">QR sales</text>
+  <text class="small" x="544" y="184">customers pay</text>
+
+  <path class="arrow" d="M646 178H690" marker-end="url(#arrowhead)"/>
+
+  <rect class="box" x="690" y="130" width="190" height="96" rx="18"/>
+  <circle class="cyan" cx="733" cy="165" r="22"/>
+  <text class="white" x="733" y="172" text-anchor="middle">4</text>
+  <text class="label" x="765" y="162">Repay 40%</text>
+  <text class="small" x="765" y="184">from every QR payment</text>
+
+  <path class="arrow" d="M880 178H924" marker-end="url(#arrowhead)"/>
+
+  <polygon points="1014,118 1104,178 1014,238 924,178" fill="#ffffff" stroke="#dce8f2" stroke-width="2"/>
+  <text class="label" x="1014" y="172" text-anchor="middle">Loan</text>
+  <text class="label" x="1014" y="194" text-anchor="middle">cleared?</text>
+
+  <path class="arrow" d="M1014 238V286" marker-end="url(#arrowhead)"/>
+  <text class="small" x="1026" y="270">No</text>
+  <rect class="box" x="912" y="286" width="204" height="54" rx="16" stroke="#f5a623"/>
+  <circle class="amber" cx="940" cy="313" r="14"/>
+  <text class="label" x="964" y="319">Slow day · carry forward</text>
+
+  <path class="arrow" d="M1104 178H1140" marker-end="url(#arrowhead)"/>
+  <text class="small" x="1118" y="163">Yes</text>
+  <rect class="box" x="1140" y="150" width="150" height="56" rx="16" stroke="#1fa971"/>
+  <circle class="green" cx="1168" cy="178" r="14"/>
+  <text class="label" x="1192" y="184">Good day</text>
+</svg>

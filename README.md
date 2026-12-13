@@ -10,15 +10,7 @@ If sales are strong, the loan clears by evening. If sales are slow, the balance 
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Vendor borrows in the morning] --> B[Buys stock]
-    B --> C[Customers pay by QR]
-    C --> D[40% automatically repays the loan]
-    D --> E{Loan cleared?}
-    E -->|Yes| F[Good day + higher next limit]
-    E -->|No| G[Slow day + carry forward]
-```
+![ByeUdhaar flowchart](docs/byeudhaar-flowchart.svg)
 
 ## Demo features
 
