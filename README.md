@@ -58,4 +58,4 @@ python -m pytest backend/test_logic.py -q
 
 ## Note
 
-All vendors, sales, loans, and payments are simulated for this hackathon demo.
+All vendors, sales, loans, and payments are simulated for this pitch demo.
